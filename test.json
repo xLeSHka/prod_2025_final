@@ -1,0 +1,13 @@
+curl -X 'POST' \
+'http://localhost:8080/clients/bulk' \
+-H 'accept: application/json' \
+-H 'Content-Type: application/json' \
+-d '[
+{
+"client_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+"login": "string",
+"age": 0,
+"location": "string",
+"gender": "MALE"
+}
+]'

@@ -1,0 +1,12 @@
+apiVersion: 1
+
+datasources:
+  - name: Postgres
+    type: postgres
+    url: postgres:5432
+    database: database
+    user: root
+    secureJsonData:
+      password: 123
+    jsonData:
+      sslmode: "disable" # disable/require/verify-ca/verify-full

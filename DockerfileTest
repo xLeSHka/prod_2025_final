@@ -1,0 +1,26 @@
+FROM golang:1.24-alpine3.21 AS BUILDER
+
+RUN apk --no-cache add ca-certificates gcc g++ libc-dev
+
+WORKDIR /app
+
+COPY go.mod go.sum ./
+
+RUN go mod download && go mod verify
+
+COPY internal/tests/e2e_1_test.go ./
+COPY . .
+
+RUN  go test -c -o ./test ./e2e_1_test.go -timeout 120s -race -v -coverpkg=./internal/app/http,./internal/app/repository,./internal/app/service,./internal/pkg
+
+FROM alpine:3.21 as RUNNER
+
+RUN #apk --no-cache add ca-certificates
+
+WORKDIR /app
+
+COPY migrations migrations
+COPY internal/tests/image image
+COPY --from=BUILDER /app/test ./
+
+CMD ["./test"]
